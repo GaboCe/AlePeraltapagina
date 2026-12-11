@@ -198,9 +198,15 @@ select.control option{background:var(--panel);color:var(--texto)}
   .video{flex:0 0 72%;scroll-snap-align:start}
   .pedido{grid-template-columns:1fr}
   .form{padding:20px}
-  .beneficios{border-radius:18px}
+  .beneficios{flex-wrap:nowrap;white-space:nowrap;gap:0 2.6vw;padding:1.8vw 3.2vw;font-size:min(12px,2.85vw);letter-spacing:-.005em;max-width:100%}
+  .beneficios li{gap:1.3vw}
+  .beneficios li::before{width:5px;height:5px;flex:none}
   .menu a{padding:0 14px;font-size:13.5px}
   .flotantes{right:14px;bottom:14px}
+}
+@media (max-width:340px){
+  .contenedor{padding-left:16px;padding-right:16px}
+  .videos{margin:0 -16px;padding:0 16px 6px;scroll-padding-left:16px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -284,6 +290,26 @@ select.control option{background:var(--panel);color:var(--texto)}
     <div class="videos">
       <figure class="video">
         <div class="video__marco">
+          <video src="video/hidrolavado.mp4" poster="video/hidrolavado.webp" width="480" height="854" muted loop playsinline preload="none" aria-label="Hidrolavado de paredes y fondo de una pileta con verdín"></video>
+          <button type="button" class="video__pausa" aria-label="Pausar video">
+            <svg class="i-pausa" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+            <svg class="i-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.7l-10-6.5A1 1 0 0 0 8 5.5z"/></svg>
+          </button>
+        </div>
+        <figcaption><strong>Hidrolavado</strong>Así la encontramos y así la entregamos: paredes y fondo a presión.</figcaption>
+      </figure>
+      <figure class="video">
+        <div class="video__marco">
+          <video src="video/limpieza-del-fondo.mp4" poster="video/limpieza-del-fondo.webp" width="480" height="854" muted loop playsinline preload="none" aria-label="Equipo de Ale Peralta limpiando el fondo de una pileta vaciada"></video>
+          <button type="button" class="video__pausa" aria-label="Pausar video">
+            <svg class="i-pausa" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+            <svg class="i-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.7l-10-6.5A1 1 0 0 0 8 5.5z"/></svg>
+          </button>
+        </div>
+        <figcaption><strong>Limpieza del fondo</strong>Pileta vaciada y limpieza completa del fondo y las paredes.</figcaption>
+      </figure>
+      <figure class="video">
+        <div class="video__marco">
           <video src="video/puesta-a-punto.mp4" poster="video/puesta-a-punto.webp" width="480" height="854" muted loop playsinline preload="none" aria-label="Desagote, limpieza y desinfección de una pileta hasta dejar el agua cristalina"></video>
           <button type="button" class="video__pausa" aria-label="Pausar video">
             <svg class="i-pausa" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
@@ -301,26 +327,6 @@ select.control option{background:var(--panel);color:var(--texto)}
           </button>
         </div>
         <figcaption><strong>Recuperación del agua</strong>De agua verde a cristalina, con control de pH y cloro.</figcaption>
-      </figure>
-      <figure class="video">
-        <div class="video__marco">
-          <video src="video/limpieza-del-fondo.mp4" poster="video/limpieza-del-fondo.webp" width="480" height="854" muted loop playsinline preload="none" aria-label="Equipo de Ale Peralta limpiando el fondo de una pileta vaciada"></video>
-          <button type="button" class="video__pausa" aria-label="Pausar video">
-            <svg class="i-pausa" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
-            <svg class="i-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.7l-10-6.5A1 1 0 0 0 8 5.5z"/></svg>
-          </button>
-        </div>
-        <figcaption><strong>Limpieza del fondo</strong>Pileta vaciada y limpieza completa del fondo y las paredes.</figcaption>
-      </figure>
-      <figure class="video">
-        <div class="video__marco">
-          <video src="video/hidrolavado.mp4" poster="video/hidrolavado.webp" width="480" height="854" muted loop playsinline preload="none" aria-label="Hidrolavado de paredes y fondo de una pileta con verdín"></video>
-          <button type="button" class="video__pausa" aria-label="Pausar video">
-            <svg class="i-pausa" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
-            <svg class="i-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.7l-10-6.5A1 1 0 0 0 8 5.5z"/></svg>
-          </button>
-        </div>
-        <figcaption><strong>Hidrolavado</strong>Así la encontramos y así la entregamos: paredes y fondo a presión.</figcaption>
       </figure>
     </div>
     <a class="btn btn-ig" href="https://www.instagram.com/ale.peralta_mantenimientos/" target="_blank" rel="noopener noreferrer">
