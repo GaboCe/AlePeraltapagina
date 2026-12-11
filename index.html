@@ -10,7 +10,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mantenimiento de piletas en Villa Carlos Paz | Ale Peralta</title>
 <meta name="description" content="Mantenimiento anual de piletas en Villa Carlos Paz: Santa Rita, Playas de Oro, Sol y Río, El Dorado y más barrios. Visitas programadas todo el año.">
-<link rel="canonical" href="https://gaboce.github.io/AlePeraltapagina/">
+<link rel="canonical" href="https://aleperalta.pages.dev/">
 <meta name="theme-color" content="#06223a">
 <link rel="icon" type="image/png" href="img/favicon.png">
 
@@ -19,15 +19,15 @@
 <meta property="og:site_name" content="Ale Peralta · Mantenimiento de piletas">
 <meta property="og:title" content="Mantenimiento de piletas en Villa Carlos Paz | Ale Peralta">
 <meta property="og:description" content="Plan anual de mantenimiento de piletas en Villa Carlos Paz y alrededores. Visitas programadas, agua controlada y aviso después de cada visita.">
-<meta property="og:url" content="https://gaboce.github.io/AlePeraltapagina/">
-<meta property="og:image" content="https://gaboce.github.io/AlePeraltapagina/img/og.jpg">
+<meta property="og:url" content="https://aleperalta.pages.dev/">
+<meta property="og:image" content="https://aleperalta.pages.dev/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Pileta limpia con vista al lago San Roque y las sierras">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mantenimiento de piletas en Villa Carlos Paz | Ale Peralta">
 <meta name="twitter:description" content="Plan anual de mantenimiento de piletas en Villa Carlos Paz y alrededores.">
-<meta name="twitter:image" content="https://gaboce.github.io/AlePeraltapagina/img/og.jpg">
+<meta name="twitter:image" content="https://aleperalta.pages.dev/img/og.jpg">
 
 <script type="application/ld+json">
 {
@@ -35,9 +35,9 @@
   "@type": "LocalBusiness",
   "name": "Ale Peralta · Mantenimiento de piletas",
   "description": "Mantenimiento anual de piletas en Villa Carlos Paz y alrededores.",
-  "url": "https://gaboce.github.io/AlePeraltapagina/",
-  "image": "https://gaboce.github.io/AlePeraltapagina/img/og.jpg",
-  "logo": "https://gaboce.github.io/AlePeraltapagina/img/logo-simbolo.webp",
+  "url": "https://aleperalta.pages.dev/",
+  "image": "https://aleperalta.pages.dev/img/og.jpg",
+  "logo": "https://aleperalta.pages.dev/img/logo-simbolo.webp",
   "telephone": "+54 9 3541 20-5900",
   "address": {"@type": "PostalAddress", "addressLocality": "Villa Carlos Paz", "addressRegion": "Córdoba", "addressCountry": "AR"},
   "areaServed": ["Villa Carlos Paz", "Santa Rita", "El Fantasio", "Los Inquilinos", "Villa Independencia", "Playas de Oro", "Sol y Río", "El Dorado"],
@@ -450,56 +450,6 @@ select.control option{background:var(--panel);color:var(--texto)}
   </button>
 </div>
 
-<script>
-(function(){
-  var $=function(i){return document.getElementById(i)};
-  var modo=document.documentElement.dataset.modo;
-  var tam="mediana (6 a 9 m)";
-  document.querySelectorAll(".opt").forEach(function(b){
-    b.addEventListener("click",function(){
-      document.querySelectorAll(".opt").forEach(function(o){o.setAttribute("aria-pressed",o===b)});
-      tam=b.dataset.val;update();
-    });
-  });
-  function barrio(){
-    var v=$("barrio").value;
-    $("otro-wrap").hidden=v!=="otro";
-    return v==="otro"?$("otro").value.trim():v;
-  }
-  function update(){
-    var n=$("nombre").value.trim(),z=barrio();
-    var intro=modo==="espera"
-      ?"Quiero anotarme en la lista de espera para el mantenimiento anual de mi pileta."
-      :"Quiero consultar si tienen lugar para el mantenimiento anual de mi pileta.";
-    var msg=["Hola Ale! "+(n?"Soy "+n+". ":"")+intro,
-      "• Pileta: "+tam,
-      z?"• Barrio: "+z:null].filter(Boolean).join("\n");
-    $("msg").textContent=msg;
-    $("wa").href="https://wa.me/5493541205900?text="+encodeURIComponent(msg);
-  }
-  var subir=$("subir");
-  window.addEventListener("scroll",function(){subir.classList.toggle("visible",window.scrollY>600)},{passive:true});
-  subir.addEventListener("click",function(){window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
-  var quieto=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.querySelectorAll(".video").forEach(function(fig){
-    var v=fig.querySelector("video"),b=fig.querySelector(".video__pausa");
-    if(quieto)fig.classList.add("pausado");
-    function marcar(p){fig.classList.toggle("pausado",p);b.setAttribute("aria-label",p?"Reproducir video":"Pausar video")}
-    b.addEventListener("click",function(){
-      if(v.paused){fig.dataset.manual="";v.play();marcar(false)}else{fig.dataset.manual="1";v.pause();marcar(true)}
-    });
-    if("IntersectionObserver" in window){
-      new IntersectionObserver(function(es){es.forEach(function(e){
-        if(e.isIntersecting&&!quieto&&!fig.dataset.manual){v.play().catch(function(){});marcar(false)}
-        else if(!e.isIntersecting){v.pause()}
-      })},{threshold:.35}).observe(v);
-    }
-  });
-  $("f").addEventListener("input",update);
-  $("f").addEventListener("change",update);
-  $("f").addEventListener("submit",function(e){e.preventDefault()});
-  update();
-})();
-</script>
+<script src="js/main.js" defer></script>
 </body>
 </html>
